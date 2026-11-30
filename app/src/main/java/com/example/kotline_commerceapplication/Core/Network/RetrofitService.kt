@@ -7,6 +7,7 @@ object RetrofitService {
     val retrofit: Retrofit by lazy {
         Retrofit.Builder()
             .baseUrl("https://accessories-eshop.runasp.net/api/")
+//            .client()
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }

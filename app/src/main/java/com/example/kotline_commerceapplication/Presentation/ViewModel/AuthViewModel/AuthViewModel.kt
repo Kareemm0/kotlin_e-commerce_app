@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.kotline_commerceapplication.Core.Inputs.LoginInput
 import com.example.kotline_commerceapplication.Core.Inputs.RegisterInput
+import com.example.kotline_commerceapplication.Core.LocalStorage.LocalStorage
 import com.example.kotline_commerceapplication.Core.Network.RetrofitService
 import com.example.kotline_commerceapplication.Data.DataSource.AuthApiService
 import com.example.kotline_commerceapplication.Domain.Models.LoginModel
@@ -16,10 +17,15 @@ import retrofit2.Callback
 import retrofit2.Response
 
 
-class AuthViewModel : ViewModel() {
+class AuthViewModel(
+    private val localStorage: LocalStorage
+) : ViewModel(
+) {
     private val authApiService: AuthApiService
 
+
     init {
+
         val retrofit = RetrofitService.retrofit
         authApiService = retrofit.create(AuthApiService::class.java)
 
@@ -28,6 +34,7 @@ class AuthViewModel : ViewModel() {
 
     private val _loginState = MutableStateFlow<AuthState>(AuthState.AuthInitState)
     private val _registerState = MutableStateFlow<AuthState>(AuthState.AuthInitState)
+
 
     var loginState = _loginState.asStateFlow()
     var registerState = _registerState.asStateFlow()
@@ -45,6 +52,7 @@ class AuthViewModel : ViewModel() {
                         if (response.isSuccessful) {
                             val responseData = response.body()
                             println("============================================================== $responseData")
+
                             _registerState.value = AuthState.AuthSuccessState
 
                         } else {
@@ -89,6 +97,12 @@ class AuthViewModel : ViewModel() {
                         if (response.isSuccessful) {
                             val responseData = response.body()
                             println("============================================================== $responseData")
+                            viewModelScope.launch {
+                                localStorage.saveToken(responseData?.accessToken ?: "")
+                                println(
+                                    "===========${localStorage.getToken}"
+                                )
+                            }
                             _loginState.value = AuthState.AuthSuccessState
                         }
                     }

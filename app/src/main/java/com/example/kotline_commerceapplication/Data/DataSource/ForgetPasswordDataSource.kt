@@ -8,7 +8,7 @@ import retrofit2.http.POST
 
 interface ForgetPasswordDataSource {
     @POST("auth/forgot-password")
-    fun forgetPassword(
+    suspend fun forgetPassword(
         @Body body: ResendOTPInput
     ): Call<String>
 }

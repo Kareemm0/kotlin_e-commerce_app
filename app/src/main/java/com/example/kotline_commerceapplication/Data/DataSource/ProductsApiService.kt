@@ -7,6 +7,6 @@ import retrofit2.http.GET
 
 interface ProductsApiService {
     @GET("products")
-    fun getProducts(): Call<ProductResponse>
+    suspend fun getProducts(): Call<ProductResponse>
 
 }

@@ -9,13 +9,13 @@ import retrofit2.http.POST
 
 interface OTPApiService {
     @POST("auth/resend-otp")
-    fun resendOtp(
+    suspend fun resendOtp(
         @Body body: ResendOTPInput
     ): Call<String>
 
 
     @POST("auth/validate-otp")
-    fun verifyOTP(
+    suspend fun verifyOTP(
         @Body body: VerifyOTPInput
     ): Call<String>
 

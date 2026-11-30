@@ -10,14 +10,14 @@ import retrofit2.http.POST
 
 interface AuthApiService {
     @POST("auth/register")
-    fun register(
+    suspend fun register(
         @Body registerInput: RegisterInput
 
     ): Call<RegisterModel>
 
 
     @POST("auth/login")
-    fun login(
+    suspend fun login(
         @Body body: LoginInput
     ): Call<LoginModel>
 }
