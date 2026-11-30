@@ -5,61 +5,51 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.kotline_commerceapplication.Core.Network.RetrofitService
 import com.example.kotline_commerceapplication.Data.DataSource.ProductsApiService
 import com.example.kotline_commerceapplication.Domain.Models.ProductItem
-import com.example.kotline_commerceapplication.Domain.Models.ProductResponse
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
+import javax.inject.Inject
 
-class ProductsViewModel : ViewModel() {
-    private val products: ProductsApiService
-    var state by mutableStateOf(emptyList<ProductItem>())
+@HiltViewModel
+class ProductsViewModel @Inject constructor(
+    private val productsApiService: ProductsApiService
+) : ViewModel() {
+
+    var state by mutableStateOf<List<ProductItem>>(emptyList())
+        private set
+
     var uiState by mutableStateOf<ProductsUiStates>(
         ProductsUiStates.Loading
     )
         private set
-    private lateinit var getProducts: Call<ProductResponse>
 
     init {
-        val retrofit = RetrofitService.retrofit
-        products = retrofit.create(ProductsApiService::class.java)
         getProducts()
     }
 
     fun getProducts() {
+
         viewModelScope.launch {
+
             uiState = ProductsUiStates.Loading
 
-            products.getProducts().enqueue(object : Callback<ProductResponse> {
+            try {
 
-                override fun onResponse(
-                    call: Call<ProductResponse>,
-                    response: Response<ProductResponse>
-                ) {
-                    response.body()?.let {
-                        state = it.items
-                        uiState = ProductsUiStates.Success(state)
+                val response = productsApiService.getProducts()
 
-                        println("============${it.items}")
-                    }
-                }
+                state = response.items
 
-                override fun onFailure(
-                    call: Call<ProductResponse>,
-                    t: Throwable
-                ) {
-                    uiState = ProductsUiStates.Error
-                    println("=================== Error is $t")
-                }
-            })
+                uiState = ProductsUiStates.Success(state)
+
+                println("Products: ${response.items}")
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+
+                uiState = ProductsUiStates.Error
+            }
         }
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        getProducts.cancel()
     }
 }

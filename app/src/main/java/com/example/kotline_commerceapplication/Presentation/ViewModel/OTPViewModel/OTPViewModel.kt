@@ -4,128 +4,112 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.kotline_commerceapplication.Core.Inputs.ResendOTPInput
 import com.example.kotline_commerceapplication.Core.Inputs.VerifyOTPInput
-import com.example.kotline_commerceapplication.Core.Network.RetrofitService
 import com.example.kotline_commerceapplication.Data.DataSource.OTPApiService
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
+import javax.inject.Inject
 
-class OTPViewModel : ViewModel() {
-
+@HiltViewModel
+class OTPViewModel @Inject constructor(
     private val otpService: OTPApiService
+) : ViewModel() {
 
-    init {
-        val retrofit = RetrofitService.retrofit
-        otpService = retrofit.create(OTPApiService::class.java)
-    }
+    private val _resendOTPState =
+        MutableStateFlow<OTPState>(OTPState.OTPInitState)
 
-    private val _resendOTPState = MutableStateFlow<OTPState>(OTPState.OTPInitState)
-    private val _verifyOTPState = MutableStateFlow<OTPState>(OTPState.OTPInitState)
-    private val _verifyEmailState = MutableStateFlow<OTPState>(OTPState.OTPInitState)
-    var resendOTPState = _resendOTPState.asStateFlow()
-    var verifyOTPState = _verifyOTPState.asStateFlow()
+    val resendOTPState = _resendOTPState.asStateFlow()
 
-    var verifyEmailState = _verifyEmailState.asStateFlow()
 
-    fun resendOTP(
-        email: String
-    ) {
+    private val _verifyOTPState =
+        MutableStateFlow<OTPState>(OTPState.OTPInitState)
+
+    val verifyOTPState = _verifyOTPState.asStateFlow()
+
+
+    private val _verifyEmailState =
+        MutableStateFlow<OTPState>(OTPState.OTPInitState)
+
+    val verifyEmailState = _verifyEmailState.asStateFlow()
+
+
+    // Resend OTP
+    fun resendOTP(email: String) {
+
         viewModelScope.launch {
-            _resendOTPState.value = OTPState.ResendOTPLoadingState
 
-            otpService.resendOtp(
-                body = ResendOTPInput(
-                    email = email
+            _resendOTPState.value =
+                OTPState.ResendOTPLoadingState
+
+            try {
+
+                val response = otpService.resendOtp(
+                    body = ResendOTPInput(email = email)
                 )
-            ).enqueue(object : Callback<String> {
-                override fun onResponse(
-                    call: Call<String?>,
-                    response: Response<String?>
-                ) {
-                    if (response.isSuccessful) {
-                        val message: String = response.body().toString()
-                        _resendOTPState.value =
-                            OTPState.ResendOTPSuccessState(message)
-                        println("===============================$message")
-                    } else {
-                        _resendOTPState.value = OTPState.ResendOTPFailureState
-                    }
-                }
 
-                override fun onFailure(
-                    call: Call<String?>,
-                    error: Throwable
-                ) {
-                    _resendOTPState.value = OTPState.ResendOTPFailureState
-                    println("========= Error is $error")
-                }
-            })
+                _resendOTPState.value =
+                    OTPState.ResendOTPSuccessState(response)
 
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+
+                _resendOTPState.value =
+                    OTPState.ResendOTPFailureState
+            }
         }
     }
 
 
-    fun verifyOTP(
-        body: VerifyOTPInput
-    ) {
-        _verifyOTPState.value = OTPState.VerifyOTPLoadingState
+    // Verify OTP
+    fun verifyOTP(body: VerifyOTPInput) {
+
         viewModelScope.launch {
 
-            otpService.verifyOTP(
-                body = body
-            ).enqueue(
-                object : Callback<String> {
-                    override fun onResponse(
-                        call: Call<String?>,
-                        response: Response<String?>
-                    ) {
-                        if (response.isSuccessful) {
-                            val message: String = response.body().toString()
-                            _verifyOTPState.value =
-                                OTPState.VerifyOTPSuccessState(message)
-                            println("===============================$message")
-                        } else {
-                            _verifyOTPState.value = OTPState.VerifyOTPFailureState
-                        }
-                    }
+            _verifyOTPState.value =
+                OTPState.VerifyOTPLoadingState
 
-                    override fun onFailure(
-                        call: Call<String?>,
-                        t: Throwable
-                    ) {
-                        println("====================$t")
-                    }
-                })
+            try {
+
+                val response = otpService.verifyOTP(body)
+
+                _verifyOTPState.value =
+                    OTPState.VerifyOTPSuccessState(response)
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+
+                _verifyOTPState.value =
+                    OTPState.VerifyOTPFailureState
+            }
         }
     }
 
 
-    fun verifyEmail(
-        body: VerifyOTPInput
-    ) {
+    // Verify Email
+    fun verifyEmail(body: VerifyOTPInput) {
+
         viewModelScope.launch {
-            _verifyEmailState.value = OTPState.VerifyEmailLoadingState
-            otpService.verifyEmail(
-                body
-            ).enqueue(
-                object : Callback<String> {
-                    override fun onResponse(call: Call<String?>, response: Response<String?>) {
-                        if (response.isSuccessful) {
-                            _verifyEmailState.value = OTPState.VerifyEmailSuccessState
-                        } else {
-                            _verifyEmailState.value = OTPState.VerifyEmailFailureState
-                        }
-                    }
 
-                    override fun onFailure(call: Call<String?>, t: Throwable) {
-                        _verifyEmailState.value = OTPState.VerifyEmailFailureState
+            _verifyEmailState.value =
+                OTPState.VerifyEmailLoadingState
 
-                    }
-                }
-            )
+            try {
+
+                otpService.verifyEmail(body)
+
+                _verifyEmailState.value =
+                    OTPState.VerifyEmailSuccessState
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
+
+                _verifyEmailState.value =
+                    OTPState.VerifyEmailFailureState
+            }
         }
     }
 }

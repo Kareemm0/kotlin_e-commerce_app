@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "com.example.kotline_commerceapplication"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.example.kotline_commerceapplication"
@@ -74,4 +78,5 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.hilt.android.v2571)
     ksp(libs.hilt.android.compiler.v2571)
+    implementation(libs.androidx.hilt.navigation.compose)
 }

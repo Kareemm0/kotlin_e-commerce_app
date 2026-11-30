@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.kotline_commerceapplication.App.Routes
@@ -46,7 +47,7 @@ fun SignUpScreen(
     var isPasswordError by remember { mutableStateOf("") }
     var isFirstNameError by remember { mutableStateOf("") }
     var isLastNameError by remember { mutableStateOf("") }
-    val registerViewModel: AuthViewModel = viewModel()
+    val registerViewModel: AuthViewModel = hiltViewModel()
     val registerStateValue by registerViewModel.registerState.collectAsState()
     val isInputValid: Boolean =
         isFirstNameError.isEmpty() && isLastNameError.isEmpty() && isEmailError.isEmpty() && isPasswordError.isEmpty()

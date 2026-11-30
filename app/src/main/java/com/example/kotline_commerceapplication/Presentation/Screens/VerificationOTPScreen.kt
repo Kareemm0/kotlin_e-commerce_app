@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
@@ -56,7 +57,7 @@ fun VerificationOTPScreen(
     val duration: Int = 60
     var timer by remember { mutableIntStateOf(duration) }
     var isClickable by remember { mutableStateOf(false) }
-    val otpViewModel: OTPViewModel = viewModel()
+    val otpViewModel: OTPViewModel = hiltViewModel()
     val resendOtpState by otpViewModel.resendOTPState.collectAsState()
     val verifyOTPState by otpViewModel.verifyOTPState.collectAsState()
     val context = LocalContext.current

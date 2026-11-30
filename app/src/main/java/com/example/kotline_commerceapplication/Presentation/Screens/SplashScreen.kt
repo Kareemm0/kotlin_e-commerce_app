@@ -37,7 +37,7 @@ fun SplashScreen(
             }
 
         } else {
-            navController.navigate(Routes.Home.route)
+            navController.navigate(Routes.Main.route)
             {
                 popUpTo(
                     route = Routes.Splash.route

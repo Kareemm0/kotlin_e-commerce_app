@@ -24,7 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.kotline_commerceapplication.Core.Component.CustomAppButton
 import com.example.kotline_commerceapplication.Core.Component.CustomAppImage
 import com.example.kotline_commerceapplication.Core.Component.CustomBoxIcon
@@ -39,7 +39,7 @@ fun CustomProductItem(
     isShown: Boolean = true
 ) {
 
-    val vm: ProductsViewModel = viewModel()
+    val vm: ProductsViewModel = hiltViewModel()
 
     when (val state = vm.uiState) {
 
