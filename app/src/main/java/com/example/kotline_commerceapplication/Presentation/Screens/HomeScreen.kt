@@ -95,12 +95,7 @@ fun HomeScreen() {
 
                 }
                 item() {
-                    CustomCategoryList(
-                        itemCount = 10,
-                        categoryImage = R.drawable.category,
-                        categoryText = "Category",
-                        onClick = {}
-                    )
+                    CustomCategoryList()
                 }
                 item { 16.H }
                 item {

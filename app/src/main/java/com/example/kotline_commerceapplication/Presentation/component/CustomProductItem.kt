@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -33,6 +34,7 @@ import com.example.kotline_commerceapplication.Core.Extensions.W
 import com.example.kotline_commerceapplication.Core.Utils.AppColors
 import com.example.kotline_commerceapplication.Presentation.ViewModel.ProductViewModel.ProductsUiStates
 import com.example.kotline_commerceapplication.Presentation.ViewModel.ProductViewModel.ProductsViewModel
+import com.example.kotline_commerceapplication.R
 
 @Composable
 fun CustomProductItem(
@@ -95,7 +97,8 @@ fun CustomProductItem(
                                     .clip(
                                         RoundedCornerShape(16.dp)
                                     )
-                                    .width(100.dp)
+                                    .width(100.dp),
+                                painter = painterResource(R.drawable.product)
 
 
                             )
