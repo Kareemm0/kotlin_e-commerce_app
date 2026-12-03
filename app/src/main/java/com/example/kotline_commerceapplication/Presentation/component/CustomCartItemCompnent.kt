@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.example.kotline_commerceapplication.Core.Utils.AppColors
 
 @Composable
@@ -35,6 +36,7 @@ fun CustomCartItemComponent(
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
     itemCount: String,
+    navigator: NavController
 ) {
     Box(
         modifier = Modifier
@@ -48,7 +50,7 @@ fun CustomCartItemComponent(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                CustomProductItem(isShown = false)
+                CustomProductItem(isShown = false, navigator = navigator)
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(24.dp))

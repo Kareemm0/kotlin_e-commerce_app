@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.kotline_commerceapplication.Core.Component.CustomAppImage
 import com.example.kotline_commerceapplication.Core.Extensions.H
 import com.example.kotline_commerceapplication.Presentation.component.CustomCategoryList
@@ -25,7 +26,9 @@ import kotlinx.coroutines.delay
 
 @Composable
 
-fun HomeScreen() {
+fun HomeScreen(
+    navigator: NavController
+) {
 
 
     val banners = listOf(R.drawable.banner, R.drawable.banner, R.drawable.banner)
@@ -99,7 +102,9 @@ fun HomeScreen() {
                 }
                 item { 16.H }
                 item {
-                    CustomProductItem()
+                    CustomProductItem(
+                        navigator = navigator
+                    )
                 }
             }
 

@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -26,7 +27,7 @@ import com.example.kotline_commerceapplication.Presentation.Screens.SettingsScre
 @Composable
 
 fun MainScreen(
-
+    navigator: NavController
 ) {
     val navController = rememberNavController()
     val navBar by navController.currentBackStackEntryAsState()
@@ -40,9 +41,9 @@ fun MainScreen(
                 startDestination = Routes.Home.route,
                 modifier = Modifier.padding(paddingValues)
             ) {
-                composable(route = Routes.Home.route) { HomeScreen() }
-                composable(route = Routes.Cart.route) { CartScreen() }
-                composable(route = Routes.Favorite.route) { FavoriteScreen() }
+                composable(route = Routes.Home.route) { HomeScreen(navigator) }
+                composable(route = Routes.Cart.route) { CartScreen(navigator) }
+                composable(route = Routes.Favorite.route) { FavoriteScreen(navigator) }
                 composable(route = Routes.Settings.route) { SettingsScreen() }
 
             }

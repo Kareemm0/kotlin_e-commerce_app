@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.kotline_commerceapplication.Core.Component.CustomAppButton
 import com.example.kotline_commerceapplication.Core.Extensions.H
 import com.example.kotline_commerceapplication.Presentation.component.CustomCartItemComponent
@@ -19,7 +20,9 @@ import com.example.kotline_commerceapplication.R
 
 @Composable
 
-fun CartScreen() {
+fun CartScreen(
+    navigator: NavController
+) {
     Scaffold(
         bottomBar = {
             Column(
@@ -76,7 +79,8 @@ fun CartScreen() {
                         productDescription = "Product Description",
                         productPrice = "Product Price",
                         productImageDescription = "Product Image",
-                        itemCount = "1"
+                        itemCount = "1",
+                        navigator = navigator
                     )
                 }
 

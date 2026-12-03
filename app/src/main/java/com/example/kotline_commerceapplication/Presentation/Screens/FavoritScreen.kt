@@ -6,13 +6,16 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.kotline_commerceapplication.Core.Extensions.H
 import com.example.kotline_commerceapplication.Presentation.component.CustomProductItem
 import com.example.kotline_commerceapplication.Presentation.component.CustomTopBar
 
 @Composable
 
-fun FavoriteScreen() {
+fun FavoriteScreen(
+    navigator: NavController
+) {
     Scaffold(
         modifier = Modifier.padding(vertical = 20.dp, horizontal = 16.dp),
         topBar = {
@@ -24,7 +27,7 @@ fun FavoriteScreen() {
                 }
                 item {
                     CustomProductItem(
-
+                        navigator = navigator
                     )
                 }
 

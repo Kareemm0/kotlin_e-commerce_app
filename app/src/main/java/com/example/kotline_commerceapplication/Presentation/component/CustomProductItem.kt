@@ -1,5 +1,6 @@
 package com.example.kotline_commerceapplication.Presentation.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.navigation.NavController
+import com.example.kotline_commerceapplication.App.Routes
 import com.example.kotline_commerceapplication.Core.Component.CustomAppButton
 import com.example.kotline_commerceapplication.Core.Component.CustomAppImage
 import com.example.kotline_commerceapplication.Core.Component.CustomBoxIcon
@@ -38,7 +41,9 @@ import com.example.kotline_commerceapplication.R
 
 @Composable
 fun CustomProductItem(
-    isShown: Boolean = true
+    isShown: Boolean = true,
+    navigator: NavController
+
 ) {
 
     val vm: ProductsViewModel = hiltViewModel()
@@ -77,17 +82,21 @@ fun CustomProductItem(
         }
 
         is ProductsUiStates.Success -> {
-
             Column {
-
                 state.products.forEach { product ->
-
                     Row(
                         modifier = Modifier.padding(vertical = 4.dp)
                     ) {
-
                         Box(
-                            modifier = Modifier.height(150.dp)
+                            modifier = Modifier
+                                .height(150.dp)
+                                .clickable {
+                                    navigator.navigate(
+                                        Routes.ProductDetails.onProductDetailsRoute(
+                                            product.id
+                                        )
+                                    )
+                                }
                         ) {
                             CustomAppImage(
                                 image = product.coverPictureUrl,
@@ -99,22 +108,17 @@ fun CustomProductItem(
                                     )
                                     .width(100.dp),
                                 painter = painterResource(R.drawable.product)
-
-
                             )
-
                             if (isShown) {
                                 Column(
                                     verticalArrangement = Arrangement.SpaceBetween,
                                     modifier = Modifier.fillMaxHeight()
                                 ) {
-
                                     CustomBoxIcon(
                                         icon = Icons.Outlined.FavoriteBorder,
                                         contentDescription = "Favorite",
                                         onClick = {}
                                     )
-
                                     CustomBoxIcon(
                                         icon = Icons.Outlined.Add,
                                         contentDescription = "Add",
@@ -123,29 +127,22 @@ fun CustomProductItem(
                                 }
                             }
                         }
-
                         16.W
-
                         Column(
                             modifier = Modifier.padding(top = 24.dp)
                         ) {
-
                             Text(
                                 text = product.name,
                                 fontSize = 18.sp
                             )
-
                             8.H
-
                             Text(
                                 text = product.description,
                                 fontSize = 16.sp,
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis
                             )
-
                             8.H
-
                             Text(
                                 text = "${product.price} EG",
                                 fontSize = 18.sp,
@@ -156,6 +153,9 @@ fun CustomProductItem(
                 }
             }
         }
+
+
+        else -> {}
     }
 }
 

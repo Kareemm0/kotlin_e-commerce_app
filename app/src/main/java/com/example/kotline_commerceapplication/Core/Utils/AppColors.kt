@@ -1,6 +1,5 @@
 package com.example.kotline_commerceapplication.Core.Utils
 
-import android.provider.CalendarContract
 import androidx.compose.ui.graphics.Color
 
 object AppColors {
@@ -13,4 +12,5 @@ object AppColors {
     val darkWhite = Color(0xFFF5F5F5);
 
     val black = Color.Black
+    val star = Color(0xFFFFC107)
 }
